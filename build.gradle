@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+}
+
+group   = 'com.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.20.0'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+    testImplementation 'org.testng:testng:7.9.0'
+    testImplementation 'io.qameta.allure:allure-testng:2.25.0'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.12'
+}
+
+test {
+    useTestNG {
+        suites 'src/test/resources/testng.xml'
+        listeners = ['io.qameta.allure.testng.AllureTestNg']
+    }
+    systemProperties = [
+        'allure.results.directory': 'allure-results'
+    ]
+    ignoreFailures = true
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat = 'full'
+        showStandardStreams = true
+    }
+}

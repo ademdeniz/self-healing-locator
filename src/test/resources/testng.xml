@@ -1,0 +1,11 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Self-Healing Locator Suite" verbose="1">
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+    <test name="Self-Healing Tests">
+        <classes>
+            <class name="com.example.tests.SelfHealingTest"/>
+        </classes>
+    </test>
+</suite>

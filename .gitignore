@@ -1,0 +1,7 @@
+.gradle/
+build/
+allure-results/
+allure-report/
+healing-report.html
+*.class
+.DS_Store
